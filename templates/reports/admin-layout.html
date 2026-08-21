@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <title>{% block title %}Qcc Reports{% endblock %}</title>
+    <script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            900: '#28390f',
+            700: '#3a5617',
+            600: '#537921',
+            400: '#7fa64a',
+            100: '#e8efdb',
+          },
+          gold: '#c9a55c',
+          cream: '#faf8f1',
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="font-sans min-h-screen bg-brand-100 text-brand-900 flex">
+
+   
+      <!-- ============ SIDEBAR ============ -->
+  <aside class="w-64 shrink-0 bg-gradient-to-b from-brand-700 to-brand-900 text-cream flex flex-col">
+
+    <div class="flex items-center gap-3 px-6 py-6">
+      <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/YNq23oeK9ksQXDJM/disi-logo-AoPJKogwe0cbxVvy.jpg"
+           alt="Company logo"
+           class="h-9 w-auto rounded-lg bg-cream px-2 py-1">
+      <div>
+        <div class="text-sm font-bold tracking-wide text-white leading-tight">Qcc  Reports</div>
+      </div>
+    </div>
+
+    <nav class="flex-1 px-3 py-2 flex flex-col gap-1" id="sideNav">
+      <button type="button" data-view="home"
+              class="nav-link active flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+        Dashboard
+      </button>
+      <button type="button" data-view="rotation"
+              class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>
+        </svg>
+        Auto-Rotation
+      </button>
+      <button type="button" data-view="crop"
+              class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>
+        </svg>
+        Auto-Crop
+      </button>
+      <button type="button" data-view="autofill"
+              class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+        Auto-Fill
+      </button>
+      <button type="button" data-view="errors"
+              class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        Error Recovery
+      </button>
+    </nav>
+
+   <div class="px-3 pb-5 pt-2 border-t border-white/10">
+      <a href="{{ url_for('auth.logout') }}"
+         class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>
+        </svg>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+
+    <main class="flex-1 min-w-0 flex flex-col">
+
+        
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    
+    <script src="{{ url_for('static', filename='js/reports.js') }}?v=14.0"></script>
+</body>
+</html>

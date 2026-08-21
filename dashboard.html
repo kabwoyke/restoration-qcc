@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            900: '#28390f',
+            700: '#3a5617',
+            600: '#537921',
+            400: '#7fa64a',
+            100: '#e8efdb',
+          },
+          gold: '#c9a55c',
+          cream: '#faf8f1',
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="font-sans min-h-screen bg-brand-100 text-brand-900 flex">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="w-64 shrink-0 bg-gradient-to-b from-brand-700 to-brand-900 text-cream flex flex-col">
+
+    <div class="flex items-center gap-3 px-6 py-6">
+      <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/YNq23oeK9ksQXDJM/disi-logo-AoPJKogwe0cbxVvy.jpg"
+           alt="Company logo"
+           class="h-9 w-auto rounded-lg bg-cream px-2 py-1">
+      <div>
+        <div class="text-sm font-bold tracking-wide text-white leading-tight">Reports</div>
+        <div class="text-[11px] text-cream/60">Leadership view</div>
+      </div>
+    </div>
+
+    <nav class="flex-1 px-3 py-2 flex flex-col gap-1" id="sideNav">
+      <button type="button" data-view="home"
+              class="nav-link active flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+        Home / Dashboard
+      </button>
+      <button type="button" data-view="rotation"
+              class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>
+        </svg>
+        Auto-Rotation
+      </button>
+      <button type="button" data-view="crop"
+              class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>
+        </svg>
+        Auto-Crop
+      </button>
+      <button type="button" data-view="autofill"
+              class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream/85 hover:bg-white/10 hover:text-white transition">
+        <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+        Auto-Fill
+      </button>
+    </nav>
+
+    <div class="px-3 pb-5 pt-2 border-t border-white/10">
+      <form method="post" action="login.html">
+        <button type="submit"
+                class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-cream/85 hover:bg-white/10 hover:text-white transition">
+          <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>
+          </svg>
+          Logout
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ============ CONTENT ============ -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="flex items-center justify-between px-8 py-5 bg-cream border-b border-brand-900/10">
+      <div>
+        <h1 class="text-xl font-bold text-brand-900" id="pageTitle">Home / Dashboard</h1>
+        <p class="text-sm text-brand-900/60" id="pageSubtitle">Overview of pipeline activity.</p>
+      </div>
+      <div class="flex items-center gap-2.5 pl-3.5 pr-4 py-1.5 rounded-full bg-white ring-1 ring-brand-900/10">
+        <span class="h-7 w-7 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center">Your Page</span>
+        <span class="text-sm font-medium text-brand-900/80"><strong>Your page</strong></span>
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-8">
+
+      <!-- HOME -->
+      <section data-panel="home" class="view-panel flex flex-col gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div class="bg-white rounded-2xl p-5 ring-1 ring-brand-900/10">
+            <div class="text-xs font-semibold uppercase tracking-wide text-brand-700/70 mb-2">Auto-Rotation</div>
+            <div class="text-2xl font-bold text-brand-900">&mdash;</div>
+            <div class="text-xs text-brand-900/50 mt-1">No reports yet</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 ring-1 ring-brand-900/10">
+            <div class="text-xs font-semibold uppercase tracking-wide text-brand-700/70 mb-2">Auto-Crop</div>
+            <div class="text-2xl font-bold text-brand-900">&mdash;</div>
+            <div class="text-xs text-brand-900/50 mt-1">No reports yet</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 ring-1 ring-brand-900/10">
+            <div class="text-xs font-semibold uppercase tracking-wide text-brand-700/70 mb-2">Auto-Fill</div>
+            <div class="text-2xl font-bold text-brand-900">&mdash;</div>
+            <div class="text-xs text-brand-900/50 mt-1">No reports yet</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 ring-1 ring-brand-900/10 flex flex-col items-center text-center gap-2 py-14">
+          <svg class="w-9 h-9 text-brand-600/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h6"/></svg>
+          <h3 class="text-sm font-semibold text-brand-900">Reports are on the way</h3>
+          <p class="text-sm text-brand-900/55 max-w-sm">This dashboard will surface pipeline reports here soon.</p>
+        </div>
+      </section>
+
+      <!-- AUTO-ROTATION -->
+      <section data-panel="rotation" class="view-panel hidden">
+        <div id="stage-body-rotation"></div>
+      </section>
+
+      <!-- AUTO-CROP -->
+      <section data-panel="crop" class="view-panel hidden">
+        <div id="stage-body-crop"></div>
+      </section>
+
+      <!-- AUTO-FILL -->
+      <section data-panel="autofill" class="view-panel hidden">
+        <div id="stage-body-autofill"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============ KPI DETAIL MODAL ============ -->
+  <div id="kpiModal" class="fixed inset-0 z-50 hidden">
+    <div id="kpiModalBackdrop" class="absolute inset-0 bg-brand-900/50 backdrop-blur-sm"></div>
+    <div class="relative z-10 flex min-h-full items-center justify-center p-4">
+      <div class="bg-white rounded-2xl shadow-2xl ring-1 ring-brand-900/10 w-full max-w-lg max-h-[85vh] overflow-y-auto">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-brand-900/10">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-brand-700/70" id="kpiModalStage"></div>
+            <h3 class="text-lg font-bold text-brand-900" id="kpiModalTitle"></h3>
+          </div>
+          <button type="button" id="kpiModalClose" aria-label="Close"
+                  class="h-8 w-8 flex items-center justify-center rounded-lg text-brand-900/50 hover:bg-brand-100 hover:text-brand-900 transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="px-6 py-4 flex flex-col" id="kpiModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const titles = {
+    home: ['Home / Dashboard', 'Overview of pipeline activity.'],
+    rotation: ['Auto-Rotation', 'Reports for the rotation stage.'],
+    crop: ['Auto-Crop', 'Reports for the crop stage.'],
+    autofill: ['Auto-Fill', 'Reports for the autofill stage.'],
+  };
+
+  const navLinks = document.querySelectorAll('.nav-link');
+  const panels = document.querySelectorAll('.view-panel');
+  const pageTitle = document.getElementById('pageTitle');
+  const pageSubtitle = document.getElementById('pageSubtitle');
+
+  navLinks.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const view = btn.dataset.view;
+
+      navLinks.forEach(b => b.classList.remove('active', 'bg-white/10', 'text-white'));
+      btn.classList.add('active', 'bg-white/10', 'text-white');
+
+      panels.forEach(p => p.classList.toggle('hidden', p.dataset.panel !== view));
+
+      const [t, s] = titles[view] || titles.home;
+      pageTitle.textContent = t;
+      pageSubtitle.textContent = s;
+    });
+  });
+
+  // ---------------------------------------------------------------------
+  // Per-stage panels: KPI tiles -> detail strip -> batch table -> download.
+  // SAMPLE DATA ONLY -- swap for a real /api/reports call once the leader
+  // dashboard is wired to the backend. Kept client-side and per-stage so
+  // each panel can be dropped in independently.
+  // ---------------------------------------------------------------------
+  const STAGE_DATA = {
+    rotation: {
+      label: 'Auto-Rotation',
+      batches: [
+        { batch: 'BATCH-2026-0810-A', date: '2026-08-10', documents: 42, duration: '1h 12m', minutes: 72, success: 41, failed: 1 },
+        { batch: 'BATCH-2026-0811-C', date: '2026-08-11', documents: 65, duration: '1h 40m', minutes: 100, success: 63, failed: 2 },
+        { batch: 'BATCH-2026-0813-B', date: '2026-08-13', documents: 21, duration: '0h 50m', minutes: 50, success: 21, failed: 0 },
+      ],
+    },
+    crop: {
+      label: 'Auto-Crop',
+      batches: [
+        { batch: 'BATCH-2026-0809-A', date: '2026-08-09', documents: 58, duration: '1h 05m', minutes: 65, success: 55, failed: 3 },
+        { batch: 'BATCH-2026-0812-D', date: '2026-08-12', documents: 37, duration: '0h 48m', minutes: 48, success: 37, failed: 0 },
+      ],
+    },
+    autofill: {
+      label: 'Auto-Fill',
+      batches: [
+        { batch: 'BATCH-2026-0810-A', date: '2026-08-10', documents: 42, duration: '0h 38m', minutes: 38, success: 40, failed: 2 },
+        { batch: 'BATCH-2026-0811-C', date: '2026-08-11', documents: 65, duration: '1h 02m', minutes: 62, success: 64, failed: 1 },
+        { batch: 'BATCH-2026-0814-A', date: '2026-08-14', documents: 19, duration: '0h 21m', minutes: 21, success: 19, failed: 0 },
+      ],
+    },
+  };
+
+  const KPI_DEFS = [
+    { key: 'processed', label: 'Documents Processed', icon: 'M9 12h6M9 16h6M9 8h6M5 21h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H8L4 8v12a1 1 0 0 0 1 1z' },
+    { key: 'time', label: 'Time Taken', icon: 'M12 8v4l3 3M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z' },
+    { key: 'success', label: 'Success Rate', icon: 'M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4 12 14.01l-3-3' },
+    { key: 'errors', label: 'Errors', icon: 'M12 8v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z' },
+  ];
+
+  function computeKpis(stage) {
+    const rows = stage.batches;
+    const totalDocs = rows.reduce((s, r) => s + r.documents, 0);
+    const totalMin = rows.reduce((s, r) => s + r.minutes, 0);
+    const totalSuccess = rows.reduce((s, r) => s + r.success, 0);
+    const totalFailed = rows.reduce((s, r) => s + r.failed, 0);
+    const rate = totalDocs ? ((totalSuccess / totalDocs) * 100).toFixed(1) : '0.0';
+    const h = Math.floor(totalMin / 60), m = totalMin % 60;
+    return {
+      processed: { value: totalDocs.toLocaleString(), hint: `across ${rows.length} batch${rows.length === 1 ? '' : 'es'}` },
+      time: { value: `${h}h ${m}m`, hint: `avg ${(totalMin / rows.length).toFixed(0)}m / batch` },
+      success: { value: `${rate}%`, hint: `${totalSuccess} of ${totalDocs} documents` },
+      errors: { value: totalFailed, hint: totalFailed ? 'documents need review' : 'no failures' },
+    };
+  }
+
+  function kpiDetailRows(kpiKey, stage) {
+    const rows = stage.batches;
+    if (kpiKey === 'processed') {
+      return rows.map(r => ({ label: `${r.date} &middot; ${r.batch}`, value: `${r.documents} docs` }));
+    }
+    if (kpiKey === 'time') {
+      const slowest = rows.reduce((a, b) => (b.minutes > a.minutes ? b : a));
+      const fastest = rows.reduce((a, b) => (b.minutes < a.minutes ? b : a));
+      return [
+        { label: 'Slowest batch', value: `${slowest.batch} &middot; ${slowest.duration}` },
+        { label: 'Fastest batch', value: `${fastest.batch} &middot; ${fastest.duration}` },
+        ...rows.map(r => ({ label: r.batch, value: r.duration })),
+      ];
+    }
+    if (kpiKey === 'success') {
+      return rows.map(r => ({ label: r.batch, value: `${((r.success / r.documents) * 100).toFixed(1)}%` }));
+    }
+    const withErrors = rows.filter(r => r.failed > 0);
+    if (!withErrors.length) return [{ label: 'No failed documents in this window', value: '&mdash;' }];
+    return withErrors.map(r => ({ label: r.batch, value: `${r.failed} failed` }));
+  }
+
+  function openKpiModal(stageKey, kpiKey) {
+    const stage = STAGE_DATA[stageKey];
+    const kpis = computeKpis(stage);
+    const def = KPI_DEFS.find(d => d.key === kpiKey);
+
+    document.getElementById('kpiModalStage').textContent = stage.label;
+    document.getElementById('kpiModalTitle').textContent = def.label;
+
+    const rows = kpiDetailRows(kpiKey, stage);
+    const rowsHtml = rows.map(r => `
+      <div class="flex items-center justify-between py-2.5 border-b border-brand-900/8 last:border-0">
+        <span class="text-sm text-brand-900/60">${r.label}</span>
+        <span class="text-sm font-semibold text-brand-900">${r.value}</span>
+      </div>`).join('');
+
+    document.getElementById('kpiModalBody').innerHTML = `
+      <div class="mb-4 pb-4 border-b border-brand-900/10">
+        <div class="text-3xl font-bold text-brand-900">${kpis[kpiKey].value}</div>
+        <div class="text-xs text-brand-900/50 mt-1">${kpis[kpiKey].hint}</div>
+      </div>
+      <div class="flex flex-col">${rowsHtml}</div>`;
+
+    document.getElementById('kpiModal').classList.remove('hidden');
+  }
+
+  function closeKpiModal() {
+    document.getElementById('kpiModal').classList.add('hidden');
+  }
+
+  document.getElementById('kpiModalClose').addEventListener('click', closeKpiModal);
+  document.getElementById('kpiModalBackdrop').addEventListener('click', closeKpiModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeKpiModal();
+  });
+
+  function highlightCol(kpiKey) {
+    return { processed: 'documents', time: 'duration', success: 'success', errors: 'failed' }[kpiKey];
+  }
+
+  function renderStagePanel(stageKey) {
+    const stage = STAGE_DATA[stageKey];
+    const kpis = computeKpis(stage);
+    const activeKpi = stage._activeKpi || 'processed';
+    const hlCol = highlightCol(activeKpi);
+
+    const tilesHtml = KPI_DEFS.map(d => `
+      <button type="button" data-kpi="${d.key}" data-stage="${stageKey}"
+              class="kpi-tile text-left bg-white rounded-2xl p-5 ring-1 transition ${d.key === activeKpi ? 'ring-2 ring-brand-600' : 'ring-brand-900/10 hover:ring-brand-600/40'}">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wide text-brand-700/70">${d.label}</span>
+          <svg class="w-4 h-4 text-brand-600/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${d.icon}"/></svg>
+        </div>
+        <div class="text-2xl font-bold text-brand-900">${kpis[d.key].value}</div>
+        <div class="text-xs text-brand-900/50 mt-1">${kpis[d.key].hint}</div>
+      </button>`).join('');
+
+    const rowsHtml = stage.batches.map(r => `
+      <tr class="border-t border-brand-900/8">
+        <td class="px-4 py-2.5 text-sm text-brand-900">${r.batch}</td>
+        <td class="px-4 py-2.5 text-sm text-brand-900/70">${r.date}</td>
+        <td class="px-4 py-2.5 text-sm text-brand-900/70 ${hlCol === 'documents' ? 'font-semibold bg-brand-100/70' : ''}">${r.documents}</td>
+        <td class="px-4 py-2.5 text-sm text-brand-900/70 ${hlCol === 'duration' ? 'font-semibold bg-brand-100/70' : ''}">${r.duration}</td>
+        <td class="px-4 py-2.5 text-sm text-brand-900/70 ${hlCol === 'success' ? 'font-semibold bg-brand-100/70' : ''}">${r.success}</td>
+        <td class="px-4 py-2.5 text-sm ${r.failed ? 'text-red-600' : 'text-brand-900/70'} ${hlCol === 'failed' ? 'font-semibold bg-brand-100/70' : ''}">${r.failed}</td>
+        <td class="px-4 py-2.5 text-sm"><span class="px-2 py-0.5 rounded-full text-xs font-medium ${r.failed ? 'bg-gold/20 text-brand-900' : 'bg-brand-400/20 text-brand-700'}">${r.failed ? 'Completed w/ issues' : 'Completed'}</span></td>
+      </tr>`).join('');
+
+    const logKey = `qcc_download_log_${stageKey}`;
+    const log = JSON.parse(localStorage.getItem(logKey) || '[]');
+    const logHtml = log.length
+      ? log.slice(0, 5).map(e => `<div class="flex items-center justify-between text-xs text-brand-900/60 py-1.5 border-t border-brand-900/8"><span>${e.report}</span><span>${e.when}</span></div>`).join('')
+      : `<div class="text-xs text-brand-900/45 py-1.5">No downloads yet.</div>`;
+
+    document.getElementById(`stage-body-${stageKey}`).innerHTML = `
+      <div class="flex flex-col gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">${tilesHtml}</div>
+
+        <div class="bg-white rounded-2xl ring-1 ring-brand-900/10 overflow-hidden">
+          <div class="flex items-center justify-between px-5 pt-5">
+            <h3 class="text-sm font-semibold text-brand-900">Batch details</h3>
+            <button type="button" data-download="${stageKey}"
+                    class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+              Download report
+            </button>
+          </div>
+
+          <div class="overflow-x-auto px-5 pb-2 pt-3">
+            <table class="w-full min-w-[640px] border-collapse">
+              <thead>
+                <tr class="text-left text-xs font-semibold uppercase tracking-wide text-brand-900/50">
+                  <th class="px-4 py-2">Batch</th><th class="px-4 py-2">Date</th><th class="px-4 py-2">Documents</th>
+                  <th class="px-4 py-2">Duration</th><th class="px-4 py-2">Success</th><th class="px-4 py-2">Failed</th><th class="px-4 py-2">Status</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+
+          <div class="px-5 pb-5 pt-3 border-t border-brand-900/8">
+            <div class="text-xs font-semibold uppercase tracking-wide text-brand-900/50 mb-1">Download log</div>
+            <div id="download-log-${stageKey}">${logHtml}</div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function downloadStageReport(stageKey) {
+    const stage = STAGE_DATA[stageKey];
+    const header = ['Batch', 'Date', 'Documents', 'Duration', 'Success', 'Failed'];
+    const rows = stage.batches.map(r => [r.batch, r.date, r.documents, r.duration, r.success, r.failed]);
+    const csv = [header, ...rows].map(row => row.join(',')).join('\n');
+
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${stageKey}-report-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+
+    const logKey = `qcc_download_log_${stageKey}`;
+    const log = JSON.parse(localStorage.getItem(logKey) || '[]');
+    log.unshift({ report: `${STAGE_DATA[stageKey].label} report`, when: new Date().toLocaleString() });
+    localStorage.setItem(logKey, JSON.stringify(log.slice(0, 20)));
+
+    renderStagePanel(stageKey);
+  }
+
+  Object.keys(STAGE_DATA).forEach(renderStagePanel);
+
+  document.querySelectorAll('main').forEach(main => {
+    main.addEventListener('click', (e) => {
+      const tile = e.target.closest('.kpi-tile');
+      if (tile) {
+        STAGE_DATA[tile.dataset.stage]._activeKpi = tile.dataset.kpi;
+        renderStagePanel(tile.dataset.stage);
+        openKpiModal(tile.dataset.stage, tile.dataset.kpi);
+        return;
+      }
+      const dlBtn = e.target.closest('[data-download]');
+      if (dlBtn) {
+        downloadStageReport(dlBtn.dataset.download);
+      }
+    });
+  });
+</script>
+</body>
+</html>

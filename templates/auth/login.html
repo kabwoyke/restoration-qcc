@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            900: '#28390f',
+            700: '#3a5617',
+            600: '#537921',
+            400: '#7fa64a',
+            100: '#e8efdb',
+          },
+          gold: '#c9a55c',
+          cream: '#faf8f1',
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="font-sans min-h-screen flex items-center justify-center p-6 bg-brand-600 relative overflow-hidden"
+      style="background-image: radial-gradient(1100px 600px at 12% 8%, #7fa64a 0%, transparent 55%), radial-gradient(900px 700px at 100% 100%, #28390f 0%, transparent 60%);">
+
+  <div class="relative w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 bg-cream rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/10">
+
+    <!-- Brand panel -->
+    <div class="relative bg-gradient-to-br from-brand-700 to-brand-900 p-10 md:p-12 flex flex-col justify-between text-cream overflow-hidden">
+      <div class="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
+           style="background: radial-gradient(220px 120px at 20% 100%, rgba(201,165,92,0.35), transparent 70%);"></div>
+
+      <div class="relative flex items-center gap-3">
+        <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/YNq23oeK9ksQXDJM/disi-logo-AoPJKogwe0cbxVvy.jpg"
+             alt="Company logo"
+             class="h-10 w-auto rounded-lg bg-cream px-2.5 py-1.5">
+      </div>
+
+       {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <p style="color: red; font-weight: bold; background-color: #fee; padding: 10px; border: 1px solid red; border-radius: 4px;">
+                {{ message }}
+            </p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+      <div class="relative mt-10">
+        <div class="text-xs font-semibold uppercase tracking-widest text-gold mb-3.5">Reports</div>
+        <h1 class="text-3xl font-bold leading-tight text-white mb-3.5">
+          Welcome back.<br>Sign in to view reports.
+        </h1>
+        <p class="text-sm leading-relaxed text-cream/75 max-w-xs">
+          Please <strong>sign in</strong> to continue.
+        </p>
+      </div>
+
+      <div class="relative text-xs text-cream/50">© 2026 · Secure access only</div>
+    </div>
+
+    <!-- Form panel -->
+    <div class="p-10 md:p-11 flex flex-col justify-center">
+      <h2 class="text-2xl font-bold text-brand-900 mb-1.5">Sign in</h2>
+      <p class="text-sm text-brand-900/60 mb-7">Enter your details to access your reports.</p>
+
+      <form id="loginForm" novalidate class="flex flex-col gap-4.5" method="post" action="/auth/login">
+        <div class="flex flex-col gap-1.5">
+          <label for="email" class="text-xs font-semibold tracking-wide text-brand-700">Username</label>
+          <input type="text" id="username" name="username" placeholder="Alex" required
+                 class="text-sm px-3.5 py-3 rounded-xl border border-brand-900/10 bg-white text-brand-900 placeholder-brand-900/30 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15 transition">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="password" class="text-xs font-semibold tracking-wide text-brand-700">Password</label>
+          <div class="relative flex items-center">
+            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required
+                   class="w-full text-sm pl-3.5 pr-11 py-3 rounded-xl border border-brand-900/10 bg-white text-brand-900 placeholder-brand-900/30 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15 transition">
+            <button type="submit" id="toggleVisibility" aria-label="Show password" aria-pressed="false"
+                    class="absolute right-1.5 h-8 w-8 flex items-center justify-center rounded-lg text-brand-900/40 hover:text-brand-700 hover:bg-brand-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600 transition">
+              <svg class="eye w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="eye-off w-[18px] h-[18px] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a19.4 19.4 0 0 1 5.06-6.06M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a19.5 19.5 0 0 1-2.68 3.9M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                <path d="M1 1l22 22"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-sm -mt-0.2">
+          <label class="flex items-center gap-1.5 text-brand-900/65">
+            <input type="checkbox" id="remember" class="accent-brand-600">
+            Remember me
+          </label>
+          <a href="#" class="text-brand-700 font-medium hover:underline">Forgot password?</a>
+        </div>
+
+        <button type="submit"
+                class="mt-1.5 py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:translate-y-px text-white text-sm font-semibold tracking-wide transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2">
+          Sign in
+        </button>
+      </form>
+
+      <p class="mt-6 text-sm text-center text-brand-900/60">
+        Need access? <a href="#" class="text-brand-700 font-semibold hover:underline">Contact your administrator</a>
+      </p>
+    </div>
+  </div>
+
+<script>
+  const toggleBtn = document.getElementById('toggleVisibility');
+  const passwordInput = document.getElementById('password');
+  const eye = toggleBtn.querySelector('.eye');
+  const eyeOff = toggleBtn.querySelector('.eye-off');
+
+  toggleBtn.addEventListener('click', () => {
+    const isVisible = passwordInput.type === 'text';
+    passwordInput.type = isVisible ? 'password' : 'text';
+    eye.classList.toggle('hidden', !isVisible);
+    eyeOff.classList.toggle('hidden', isVisible);
+    toggleBtn.setAttribute('aria-label', isVisible ? 'Show password' : 'Hide password');
+    toggleBtn.setAttribute('aria-pressed', String(!isVisible));
+  });
+
+
+</script>
+</body>
+</html>

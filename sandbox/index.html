@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandbox</title>
+</head>
+<body>
+    
+    <script>
+
+        fetch("http://localhost:8000/reports/json/api?limit=5000" , {headers: {'Content-Type':'application/json'}})
+            .then((response) => response.json())
+            .then((data) => {
+                let rotated = data.results.filter((row) => row.kind === "crop" && row.status === "done")
+
+                console.log(rotated)
+            })
+
+    </script>
+</body>
+</html>

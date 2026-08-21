@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restoration — Image Restore Console</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          primary: "#608924",
+          "primary-dark": "#4c6c1c",
+          "primary-light": "#8fc93f",
+          sidebar: "#16220c",
+          "sidebar-border": "#28381a",
+          "sidebar-active": "#243611",
+        },
+      },
+    },
+  };
+</script>
+
+ <script src="{{ url_for('static', filename='js/restoration_theme-toggle.js') }}?v=14.0"></script>
+
+</head>
+<body class="min-h-screen bg-white font-sans text-slate-800 dark:bg-slate-900 dark:text-slate-100">
+
+  <div id="sidebar-mount"></div>
+
+  <div class="ml-60 min-h-screen">
+    <!-- Top bar (brand-themed, matches sidebar) -->
+    <header class="sticky top-0 z-10 flex items-center justify-between border-b border-sidebar-border bg-sidebar px-6 py-3.5">
+      <div>
+        <h1 class="text-[17px] font-semibold text-white">Restoration</h1>
+        <p class="text-xs text-white/50">Preview and restore images flagged as blank</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="pending-count" class="rounded-full border border-primary/40 bg-primary/15 px-2.5 py-1 text-xs font-semibold text-primary-light">
+          0 pending
+        </span>
+        <button id="theme-toggle-btn" onclick="toggleTheme()"
+          class="rounded-lg border border-white/15 px-3.5 py-2 text-xs font-semibold text-white/70 transition hover:border-primary hover:text-white">
+          ☾ Dark
+        </button>
+        <button id="refresh-btn"
+          class="rounded-lg border border-white/15 px-3.5 py-2 text-xs font-semibold text-white/70 transition hover:border-primary hover:text-white">
+          Refresh
+        </button>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-6 py-5 pb-16">
+
+      <!-- Controls -->
+   <section class="mb-5 flex flex-wrap gap-2.5">
+  <input id="batch-name-input" type="text" placeholder="Enter batch name (e.g. M0444C)..."
+    class="min-w-[220px] rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500" />
+  <button id="load-batch-btn"
+    class="rounded-lg bg-primary px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-primary-dark">
+    Load Batch
+  </button>
+  <input id="search-input" type="text" placeholder="Filter by filename..."
+    class="min-w-[220px] flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500" />
+  <button id="restore-selected-btn" disabled
+    class="rounded-lg bg-primary px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-40">
+    Restore Selected (<span id="selected-count">0</span>)
+  </button>
+</section>
+
+      <!-- Empty state -->
+      <section id="empty-state" class="hidden py-16 text-center text-slate-400">
+        <p>No blank images awaiting restore.</p>
+      </section>
+
+      <!-- Grid of preview cards -->
+      <section id="grid" class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-4"></section>
+
+      <!-- Pager -->
+      <section class="mt-6 flex items-center justify-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+        <button id="prev-btn"
+          class="rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:text-slate-300">
+          &larr; Prev
+        </button>
+        <span id="page-label">Page 1</span>
+        <button id="next-btn"
+          class="rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:text-slate-300">
+          Next &rarr;
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"
+    class="hidden fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-lg border border-slate-200 bg-white px-4.5 py-2.5 text-sm text-slate-800 shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/70">
+    <div class="flex max-h-[90vh] max-w-[90vw] flex-col items-center gap-3">
+      <img id="lightbox-img" src="" alt="Full preview"
+        class="max-h-[80vh] max-w-[90vw] rounded-md border border-slate-600 object-contain" />
+      <button id="lightbox-close"
+        class="rounded-lg border border-slate-500 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:border-primary hover:text-primary-light">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <template id="card-template">
+    <div class="card flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
+      <div class="card-preview relative aspect-[4/3] cursor-zoom-in overflow-hidden bg-slate-100 dark:bg-slate-950">
+        <label class="absolute left-2 top-2 z-[2]">
+          <input type="checkbox" class="select-checkbox h-[18px] w-[18px] cursor-pointer accent-primary" />
+        </label>
+        <span class="confidence-badge absolute right-2 top-2 rounded-full bg-black/60 px-1.5 py-0.5 text-[11px] font-bold text-white"></span>
+        <img class="preview-img h-full w-full object-contain" loading="lazy" />
+      </div>
+      <div class="flex flex-col gap-1 px-3 pb-3 pt-2.5">
+        <div class="card-title truncate text-[13px] font-semibold text-slate-800 dark:text-slate-100"></div>
+        <div class="card-meta text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400"></div>
+        <div class="mt-2">
+          <button class="restore-btn w-full rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60">
+            Restore Original
+          </button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+   <script src="{{ url_for('static', filename='js/restoration_sidebar.js') }}?v=14.0"></script>
+  <script>
+    renderSidebar("restoration");
+  </script>
+  <script src="{{ url_for('static', filename='js/restoration.js') }}?v=14.0"></script>
+</body>
+</html>
